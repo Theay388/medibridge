@@ -19,8 +19,12 @@ from medibridge.pdf import read_pdf
 
 SAMPLE_DIR = Path(__file__).parent / "sample"
 PAGES = ["Overview", "Medical Timeline", "My Documents", "Medication History", "AI Medical Summary", "Share Health Passport"]
+NAV_LABEL = {"Overview": ":material/space_dashboard: Overview", "Medical Timeline": ":material/timeline: Timeline",
+             "My Documents": ":material/description: Documents", "Medication History": ":material/medication: Medications",
+             "AI Medical Summary": ":material/auto_awesome: Summary", "Share Health Passport": ":material/qr_code_2: Share"}
 
-st.set_page_config(page_title="MediBridge – Your Health. Your History. Everywhere.", page_icon="🩺", layout="wide")
+st.set_page_config(page_title="MediBridge – Your Health. Your History. Everywhere.", page_icon="🩺", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.markdown(ui.CSS, unsafe_allow_html=True)
 
 
@@ -149,32 +153,44 @@ profile = st.session_state.profile
 
 if "goto" in st.session_state:
     st.session_state["page"] = st.session_state.pop("goto")
+st.session_state.setdefault("page", "Overview")
+st.session_state.setdefault("lang_label", "EN")
 
 client = ai.get_client(secret("ANTHROPIC_API_KEY"))
 model = secret("MEDIBRIDGE_MODEL", ai.DEFAULT_MODEL)
 
-with st.sidebar:
-    st.markdown(
-        '<div class="mb-brand"><div class="mb-logo">M</div><div class="mb-brand-name">MediBridge</div></div>'
-        '<div class="mb-tag">Your Health. Your History. Everywhere.</div>',
-        unsafe_allow_html=True,
-    )
-    page = st.radio("Navigate", PAGES, label_visibility="collapsed", key="page")
-    st.divider()
-    lang = "en" if st.radio("Content language", ["English", "Deutsch"], horizontal=True, key="lang_label") == "English" else "de"
-    use_cache = st.checkbox("Use cached results for the sample files", value=True, key="use_cache",
-                            help="Instant and works offline. Untick to run the real AI pipeline on the samples.")
-    if client:
-        st.caption(f"● AI: Claude live ({model})")
-    else:
-        st.caption("● Offline demo mode (no ANTHROPIC_API_KEY set)")
-    st.divider()
-    if st.button("Reset demo data", use_container_width=True):
-        store.reset_profile()
-        st.session_state.profile = store.empty_profile()
-        st.session_state.pending = []
+# ------------------------------------------------------------------ top navigation bar
+nav_brand, nav_mid, nav_right = st.columns([1.5, 5.5, 3.1], vertical_alignment="center")
+nav_brand.markdown(
+    '<div class="mb-topbrand"><div class="mb-logo">M</div><div><div class="mb-brand-name">MediBridge</div>'
+    f'<div class="mb-status"><i></i>{"Claude live" if client else "Offline demo"}</div></div></div>',
+    unsafe_allow_html=True,
+)
+with nav_mid:
+    picked_page = st.segmented_control("Navigate", PAGES, key="page", format_func=lambda p: NAV_LABEL[p],
+                                       label_visibility="collapsed")
+page = picked_page or "Overview"
+with nav_right:
+    lc, sc, cta = st.columns([1.0, 0.75, 1.35], vertical_alignment="center")
+    picked_lang = lc.segmented_control("Language", ["EN", "DE"], key="lang_label", label_visibility="collapsed")
+    with sc.popover(":material/tune:", help="Settings"):
+        use_cache = st.checkbox("Use cached results for the sample files", value=True, key="use_cache",
+                                help="Instant and works offline. Untick to run the real AI pipeline on the samples.")
+        if client:
+            st.caption(f"● AI: Claude live ({model})")
+        else:
+            st.caption("● Offline demo mode (no ANTHROPIC_API_KEY set)")
+        if st.button("Reset demo data", use_container_width=True):
+            store.reset_profile()
+            st.session_state.profile = store.empty_profile()
+            st.session_state.pending = []
+            st.rerun()
+        st.caption("Prototype · fictional data only · not a certified healthcare system.")
+    if cta.button("Share ↗", type="primary", key="nav_share", use_container_width=True):
+        st.session_state["goto"] = "Share Health Passport"
         st.rerun()
-    st.caption("Prototype · fictional data only · not a certified healthcare system.")
+lang = "de" if (picked_lang or "EN") == "DE" else "en"
+st.markdown('<div class="mb-rule"></div>', unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------ pipeline helpers
@@ -257,7 +273,7 @@ def review_section() -> None:
                     "Title": st.column_config.TextColumn("Title", width="large"),
                 },
             )
-    c1, c2, _ = st.columns([1.3, 1, 3])
+    c1, c2, _ = st.columns([1.4, 1, 3])
     if c1.button("Add selected to my passport", type="primary"):
         accept_pending(edited)
     if c2.button("Discard"):
@@ -336,112 +352,151 @@ def summary_text() -> str:
     return "\n".join(lines)
 
 
+def list_card(heading: str, type_: str, items: list[dict], empty: str, limit: int = 6) -> str:
+    rows = "".join(
+        f'<div class="mb-list-row">{ui.pill(type_, "en")}<span>{ui.esc(title_of(e))}</span></div>' for e in items[:limit]
+    ) or f'<span class="mb-mini">{empty}</span>'
+    return f'<div class="mb-card" style="margin-bottom:.9rem;height:auto"><h4>{heading}</h4>{rows}</div>'
+
+
 # ------------------------------------------------------------------ pages
 if page == "Overview":
     if not profile["entries"]:
         st.markdown(
-            '<div class="mb-hero"><div class="mb-kicker">AI health passport</div><h1>Your Health. Your History. Everywhere.</h1>'
+            '<div class="mb-hero"><div class="mb-hero-split"><div class="mb-hero-left">'
+            '<div class="mb-kicker">AI health passport</div><h1>Your health. <em>Your history, everywhere.</em></h1>'
             "<p>Moving countries shouldn't mean losing your medical memory. MediBridge turns scattered PDFs into a verified, "
-            "multilingual timeline you can share with any doctor – securely, and only what you choose.</p></div>",
+            "multilingual timeline you can share with any doctor – securely, and only what you choose.</p></div>"
+            f"{ui.passport_mock()}</div></div>",
             unsafe_allow_html=True,
         )
-        a, b = st.columns([1, 3])
+        a, b = st.columns([1.3, 4], vertical_alignment="center")
         if a.button("Try with sample records", type="primary", use_container_width=True):
             process_files(sample_files())
             st.session_state["goto"] = "My Documents"
             st.rerun()
-        b.caption("Loads four fictional documents from India (hospital discharge, lab report, prescription, vaccination card).")
+        b.caption("Loads four fictional documents from India: hospital discharge, lab report, prescription, vaccination card.")
+        st.markdown('<div class="mb-trust"><span>Every value linked to its source</span><span>Patient reviews before anything is saved</span>'
+                    "<span>Read-only QR sharing with expiry</span><span>English ⇄ Deutsch</span></div>", unsafe_allow_html=True)
         s1, s2, s3 = st.columns(3)
         for col, (k, t, d) in zip((s1, s2, s3), [
             ("01 · UPLOAD", "Drop in your medical PDFs", "Discharge summaries, lab reports, prescriptions – in any language, even scans."),
-            ("02 · REVIEW", "AI structures it, you confirm", "Every value is linked to its source excerpt. Uncertain items are flagged, never guessed."),
+            ("02 · REVIEW", "AI structures it, you confirm", "Every value links to its source excerpt. Uncertain items are flagged, never guessed."),
             ("03 · SHARE", "QR link with expiry & revoke", "Choose exactly what a doctor sees. Read-only, PIN-protected, time-limited."),
         ]):
             col.markdown(f'<div class="mb-step"><div class="k">{k}</div><div class="t">{t}</div><div class="d">{d}</div></div>', unsafe_allow_html=True)
         if st.session_state.pending:
-            st.info("Documents are waiting for your review in **My Documents**.")
+            st.info("Documents are waiting for your review in **Documents**.")
     else:
         p = profile["patient"]
-        st.markdown(
-            f'<div class="mb-hero"><div class="mb-kicker">Health passport</div><h1>{ui.esc(p.get("name") or "Your passport")}</h1>'
-            f"<p>Born {ui.esc(ui.fmt_date(p.get('date_of_birth'), 'en'))} · {ui.esc(p.get('sex') or '')}</p></div>",
-            unsafe_allow_html=True,
-        )
         c = counts()
         flagged = sum(1 for e in profile["entries"] if e["confidence"] != "high")
-        cols = st.columns(5)
-        for col, (n, l) in zip(cols, [(len(profile["documents"]), "Documents"), (len(profile["entries"]), "Timeline entries"),
-                                      (c["medication"], "Medications"), (c["lab"], "Lab results"), (flagged, "To double-check")]):
-            col.markdown(ui.stat(n, l), unsafe_allow_html=True)
-        st.write("")
-        left, right = st.columns(2)
-        allergies = [e for e in profile["entries"] if e["type"] == "allergy"]
-        meds = [e for e in profile["entries"] if e["type"] == "medication"]
-        left.markdown(
-            '<div class="mb-card"><h4>Allergies</h4>'
-            + ("".join(f'<div style="margin-bottom:.3rem">{ui.pill("allergy", "en")} &nbsp;{ui.esc(title_of(e))}</div>' for e in allergies) or '<span class="muted">None recorded</span>')
-            + "</div>", unsafe_allow_html=True)
-        right.markdown(
-            '<div class="mb-card"><h4>Medications on record</h4>'
-            + ("".join(f'<div style="margin-bottom:.3rem">{ui.pill("medication", "en")} &nbsp;{ui.esc(title_of(e))} <span class="muted">· {ui.esc(ui.fmt_date(e.get("date"), "en"))}</span></div>' for e in meds[-5:]) or '<span class="muted">None recorded</span>')
-            + "</div>", unsafe_allow_html=True)
-        st.markdown("### Recent activity")
-        st.markdown(ui.timeline(sorted(profile["entries"], key=ai.sort_key, reverse=True)[:4], lang, group_by_year=False), unsafe_allow_html=True)
-        with st.expander("Patient details"):
-            with st.form("patient_form"):
-                nm = st.text_input("Name", profile["patient"].get("name", ""))
-                dob = st.text_input("Date of birth (YYYY-MM-DD)", profile["patient"].get("date_of_birth", ""))
-                sx = st.text_input("Sex", profile["patient"].get("sex", ""))
-                if st.form_submit_button("Save"):
-                    profile["patient"] = {"name": nm, "date_of_birth": dob, "sex": sx}
-                    store.save_profile(profile)
+        st.markdown(
+            '<div class="mb-hero" style="padding:2rem 2.4rem"><div class="mb-band"><div class="who">'
+            f'<div class="mb-kicker">Health passport</div><h1>{ui.esc(p.get("name") or "Your passport")}</h1>'
+            f"<p>Born {ui.esc(ui.fmt_date(p.get('date_of_birth'), 'en'))} · {ui.esc(p.get('sex') or '')}</p></div>"
+            f'<div class="mb-chiprow">{ui.chip(len(profile["documents"]), "Documents")}{ui.chip(len(profile["entries"]), "Entries")}'
+            f'{ui.chip(c["medication"], "Medications")}{ui.chip(c["lab"], "Lab results")}</div></div></div>',
+            unsafe_allow_html=True,
+        )
+        left, right = st.columns([2.1, 1], gap="large")
+        with left:
+            st.markdown("### Recent activity")
+            st.markdown(ui.timeline(sorted(profile["entries"], key=ai.sort_key, reverse=True)[:4], lang, group_by_year=False), unsafe_allow_html=True)
+            if st.button("Open full timeline"):
+                st.session_state["goto"] = "Medical Timeline"
+                st.rerun()
+        with right:
+            st.markdown(list_card("Allergies", "allergy", [e for e in profile["entries"] if e["type"] == "allergy"], "None recorded"), unsafe_allow_html=True)
+            st.markdown(list_card("Medications on record", "medication", sorted([e for e in profile["entries"] if e["type"] == "medication"], key=ai.sort_key, reverse=True), "None recorded", 5), unsafe_allow_html=True)
+            st.markdown(f'<div class="mb-card" style="margin-bottom:.9rem;height:auto"><h4>To double-check</h4><div style="font-size:1.6rem;font-weight:800">{flagged}</div>'
+                        '<span class="mb-mini">entries with lower confidence or flags</span></div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                st.markdown("**Ready to see a doctor?**")
+                st.caption("Create an expiring QR link with only the items you choose.")
+                if st.button("Share passport", type="primary", use_container_width=True):
+                    st.session_state["goto"] = "Share Health Passport"
                     st.rerun()
+            with st.expander("Patient details"):
+                with st.form("patient_form"):
+                    nm = st.text_input("Name", profile["patient"].get("name", ""))
+                    dob = st.text_input("Date of birth (YYYY-MM-DD)", profile["patient"].get("date_of_birth", ""))
+                    sx = st.text_input("Sex", profile["patient"].get("sex", ""))
+                    if st.form_submit_button("Save"):
+                        profile["patient"] = {"name": nm, "date_of_birth": dob, "sex": sx}
+                        store.save_profile(profile)
+                        st.rerun()
 
 elif page == "Medical Timeline":
     st.title("Medical Timeline")
     if not profile["entries"]:
-        st.info("Your timeline is empty. Add documents in **My Documents** first.")
+        st.info("Your timeline is empty. Add documents in **Documents** first.")
     else:
-        f1, f2 = st.columns([3, 2])
-        picked = f1.pills("Filter by type", ui.GROUP_ORDER, selection_mode="multi", key="tl_filter",
-                          format_func=lambda t: ui.GROUP_LABEL[lang][t])
-        q = f2.text_input("Search", placeholder="e.g. platelet, penicillin…", label_visibility="collapsed").strip().lower()
+        rail, mid, side = st.columns([1.1, 3.1, 1.25], gap="large")
+        with rail:
+            with st.container(border=True):
+                st.markdown("**Filter**")
+                picked = st.pills("Type", ui.GROUP_ORDER, selection_mode="multi", key="tl_filter",
+                                  format_func=lambda t: ui.GROUP_LABEL[lang][t], label_visibility="collapsed")
+                q = st.text_input("Search", placeholder="Search entries…", label_visibility="collapsed").strip().lower()
+            st.markdown(f'<div class="mb-card" style="margin-top:.9rem;height:auto"><h4>By type</h4>{ui.counts_list(profile["entries"], lang)}</div>', unsafe_allow_html=True)
         shown = [e for e in profile["entries"]
                  if (not picked or e["type"] in picked)
                  and (not q or q in (title_of(e) + " " + (ui.tr(e, lang)[1] or "") + " " + e["title"]).lower())]
-        st.caption(f"{len(shown)} of {len(profile['entries'])} entries · each links back to its source document")
-        st.markdown(ui.timeline(shown, lang), unsafe_allow_html=True)
+        with mid:
+            st.caption(f"{len(shown)} of {len(profile['entries'])} entries · each links back to its source document")
+            st.markdown(ui.timeline(shown, lang), unsafe_allow_html=True)
+        with side:
+            st.markdown(list_card("Allergies", "allergy", [e for e in profile["entries"] if e["type"] == "allergy"], "None recorded"), unsafe_allow_html=True)
+            docs = sorted(profile["documents"], key=lambda d: d.get("doc_date") or "", reverse=True)
+            if docs:
+                st.markdown(f'<div class="mb-card" style="height:auto"><h4>Latest summary</h4><div style="font-size:.9rem;line-height:1.5">{ui.esc(docs[0]["summary"].get(lang, ""))}</div>'
+                            f'<div class="mb-mini" style="margin-top:.5rem">{ui.esc(docs[0]["filename"])}</div></div>', unsafe_allow_html=True)
 
 elif page == "My Documents":
-    st.title("My Documents")
-    up = st.file_uploader("Upload medical PDFs", type=["pdf"], accept_multiple_files=True)
-    b1, b2, _ = st.columns([1.2, 1.4, 3])
-    if b1.button("Analyse documents", type="primary", disabled=not up):
-        process_files([(f.name, f.getvalue()) for f in up])
-    if b2.button("Load sample records"):
-        process_files(sample_files())
+    st.title("Documents")
+    left, right = st.columns([2, 1.1], gap="large")
+    with left:
+        with st.container(border=True):
+            up = st.file_uploader("Upload medical PDFs", type=["pdf"], accept_multiple_files=True)
+            b1, b2, _ = st.columns([1.3, 1.5, 2])
+            if b1.button("Analyse documents", type="primary", disabled=not up):
+                process_files([(f.name, f.getvalue()) for f in up])
+            if b2.button("Load sample records"):
+                process_files(sample_files())
+    with right:
+        st.markdown('<div class="mb-card" style="height:auto"><h4>How it works</h4>'
+                    '<div class="mb-list-row"><b>1</b><span>Upload PDFs or scans</span></div>'
+                    '<div class="mb-list-row"><b>2</b><span>AI extracts values with source quotes</span></div>'
+                    '<div class="mb-list-row"><b>3</b><span>You review, edit and confirm</span></div>'
+                    '<div class="mb-list-row"><b>4</b><span>Entries join your timeline</span></div></div>', unsafe_allow_html=True)
     review_section()
     if profile["documents"]:
         st.subheader("In your passport")
-        for d in profile["documents"]:
-            c1, c2, c3, c4 = st.columns([4, 2, 1.3, 1])
-            c1.markdown(f"**{d['filename']}**  \n<span class='muted'>{ui.esc(d.get('facility') or '')}</span>", unsafe_allow_html=True)
-            c2.markdown(f"{d.get('doc_type', '').replace('_', ' ').title()}  \n<span class='muted'>{ui.esc(ui.fmt_date(d.get('doc_date'), 'en'))} · {d['n_entries']} items</span>", unsafe_allow_html=True)
-            path = store.pdf_path(d["id"])
-            if path.exists():
-                c3.download_button("Original", path.read_bytes(), file_name=d["filename"], mime="application/pdf", key=f"dl_{d['id']}")
-            if c4.button("Remove", key=f"rm_{d['id']}"):
-                profile["documents"] = [x for x in profile["documents"] if x["id"] != d["id"]]
-                profile["entries"] = [e for e in profile["entries"] if e["doc_id"] != d["id"]]
-                if path.exists():
-                    path.unlink()
-                store.save_profile(profile)
-                st.rerun()
+        docs = profile["documents"]
+        for i in range(0, len(docs), 2):
+            cols = st.columns(2, gap="large")
+            for col, d in zip(cols, docs[i:i + 2]):
+                with col, st.container(border=True):
+                    st.markdown(f"**{d['filename']}**")
+                    st.caption(f"{d.get('facility') or ''}  ·  {d.get('doc_type', '').replace('_', ' ').title()}  ·  "
+                               f"{ui.fmt_date(d.get('doc_date'), 'en')}  ·  {d['n_entries']} items")
+                    path = store.pdf_path(d["id"])
+                    a, b = st.columns(2)
+                    if path.exists():
+                        a.download_button("Original PDF", path.read_bytes(), file_name=d["filename"], mime="application/pdf", key=f"dl_{d['id']}", use_container_width=True)
+                    if b.button("Remove", key=f"rm_{d['id']}", use_container_width=True):
+                        profile["documents"] = [x for x in profile["documents"] if x["id"] != d["id"]]
+                        profile["entries"] = [e for e in profile["entries"] if e["doc_id"] != d["id"]]
+                        if path.exists():
+                            path.unlink()
+                        store.save_profile(profile)
+                        st.rerun()
     elif not st.session_state.pending:
         st.info("No documents yet. Upload PDFs or load the sample records.")
 
 elif page == "Medication History":
-    st.title("Medication History")
+    st.title("Medications")
     meds = sorted([e for e in profile["entries"] if e["type"] == "medication"], key=ai.sort_key, reverse=True)
     allergies = [e for e in profile["entries"] if e["type"] == "allergy"]
     if allergies:
@@ -450,11 +505,17 @@ elif page == "Medication History":
     if not meds:
         st.info("No medications recorded yet.")
     else:
-        st.dataframe(pd.DataFrame([{
-            "Medication": title_of(e), "Dosage": e.get("dosage") or "", "Frequency": e.get("frequency") or "",
-            "Prescribed / started": ui.fmt_date(e.get("date"), lang), "Notes": ui.tr(e, lang)[1] or "",
-            "Source": f"{e.get('filename', '')} p.{e.get('page', 1)}",
-        } for e in meds]), hide_index=True)
+        for i in range(0, len(meds), 3):
+            cols = st.columns(3, gap="medium")
+            for col, e in zip(cols, meds[i:i + 3]):
+                dose = " · ".join(x for x in (e.get("dosage"), e.get("frequency")) if x)
+                det = ui.tr(e, lang)[1]
+                col.markdown(
+                    f'<div class="mb-medcard">{ui.pill("medication", lang)}<div class="nm">{ui.esc(title_of(e))}</div>'
+                    f'<div class="meta">{ui.esc(dose)}</div><div class="meta">{ui.esc(det or "")}</div>'
+                    f'<div class="meta" style="margin-top:.35rem"><b>{ui.esc(ui.fmt_date(e.get("date"), lang))}</b></div>'
+                    f'<div class="src">{ui.esc(e.get("filename", ""))} · p.{ui.esc(e.get("page", 1))}</div></div>',
+                    unsafe_allow_html=True)
         st.caption("Medication names, doses and frequencies are shown exactly as documented.")
 
 elif page == "AI Medical Summary":
@@ -464,63 +525,67 @@ elif page == "AI Medical Summary":
     if not profile["documents"]:
         st.info("Add documents first.")
     else:
-        for t, heading in [("allergy", "Allergies"), ("diagnosis", "Diagnoses (as documented)"), ("medication", "Medications")]:
-            items = [e for e in profile["entries"] if e["type"] == t]
-            if items:
-                st.markdown(f'<div class="mb-card" style="margin-bottom:.7rem"><h4>{heading}</h4>'
-                            + "".join(f'<div style="margin-bottom:.25rem">{ui.pill(t, "en")} &nbsp;{ui.esc(title_of(e))} <span class="muted">· {ui.esc(ui.fmt_date(e.get("date"), lang))}</span></div>' for e in sorted(items, key=ai.sort_key, reverse=True))
-                            + "</div>", unsafe_allow_html=True)
-        st.subheader("Per document")
-        for d in sorted(profile["documents"], key=lambda d: d.get("doc_date") or "", reverse=True):
-            st.markdown(f'<div class="mb-card" style="margin-bottom:.7rem"><h4>{ui.esc(d["filename"])} · {ui.esc(ui.fmt_date(d.get("doc_date"), lang))}</h4>{ui.esc(d["summary"].get(lang, ""))}</div>', unsafe_allow_html=True)
-        st.download_button("Download summary (.txt)", summary_text(), file_name=f"medibridge_summary_{lang}.txt", type="primary")
+        main_col, snap = st.columns([2.2, 1], gap="large")
+        with main_col:
+            st.subheader("Per document")
+            for d in sorted(profile["documents"], key=lambda d: d.get("doc_date") or "", reverse=True):
+                st.markdown(f'<div class="mb-card" style="margin-bottom:.8rem;height:auto"><h4>{ui.esc(d["filename"])} · {ui.esc(ui.fmt_date(d.get("doc_date"), lang))}</h4>{ui.esc(d["summary"].get(lang, ""))}</div>', unsafe_allow_html=True)
+        with snap:
+            for t, heading in [("allergy", "Allergies"), ("diagnosis", "Diagnoses (as documented)"), ("medication", "Medications")]:
+                items = sorted([e for e in profile["entries"] if e["type"] == t], key=ai.sort_key, reverse=True)
+                if items:
+                    st.markdown(list_card(heading, t, items, "None", 6), unsafe_allow_html=True)
+            st.download_button("Download summary (.txt)", summary_text(), file_name=f"medibridge_summary_{lang}.txt", type="primary", use_container_width=True)
 
 elif page == "Share Health Passport":
-    st.title("Share Health Passport")
+    st.title("Share passport")
     if not profile["entries"]:
         st.info("Add documents first.")
         st.stop()
-    st.markdown('<div class="mb-note">The QR code contains only a random access link – never medical data. The doctor sees exactly the items you tick below, read-only, until the link expires or you revoke it.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="mb-note">The QR code contains only a random access link – never medical data. The doctor sees exactly the items you tick, read-only, until the link expires or you revoke it.</div>', unsafe_allow_html=True)
     st.write("")
-    st.markdown("#### 1 · Choose what to share")
     ents = sorted(profile["entries"], key=ai.sort_key, reverse=True)
     default_types = {"allergy", "medication", "diagnosis"}
-    df = pd.DataFrame([{"Share": e["type"] in default_types, "Type": ui.TYPE_LABEL["en"][e["type"]],
-                        "Date": ui.fmt_date(e.get("date"), "en"), "Item": title_of(e)} for e in ents])
-    sel = st.data_editor(df, key="share_sel", hide_index=True, disabled=["Type", "Date", "Item"])
-    chosen = [e for e, s in zip(ents, sel["Share"].tolist()) if s]
-    st.caption(f"{len(chosen)} of {len(ents)} items selected – nothing else is reachable through the link.")
-
-    st.markdown("#### 2 · Access rules")
-    o1, o2, o3 = st.columns(3)
-    durations = {"2 minutes (demo)": 2, "15 minutes": 15, "1 hour": 60, "24 hours": 1440, "7 days": 10080}
-    dur = o1.selectbox("Link expires after", list(durations), index=2)
-    pin = o2.text_input("Access PIN (optional)", value=st.session_state.share_pin, max_chars=8,
-                        help="The doctor must enter this PIN. Tell it to them in person.")
-    ident = o3.checkbox("Include name & date of birth", value=True)
-    inc_sum = st.checkbox("Also include AI document summaries", value=False,
-                          help="Summaries cover whole documents and may mention items you did not tick above.")
-    with st.expander("Link settings"):
-        base = st.text_input("Public app URL", value=secret("MEDIBRIDGE_BASE_URL", "http://localhost:8501"),
-                             help="Must be reachable from the doctor's phone (your deployed URL, or a tunnel / LAN address when running locally).")
-
-    if st.button("Generate secure link & QR", type="primary", disabled=not chosen):
-        summaries = [{"title": d["filename"], "text": d["summary"]} for d in profile["documents"]] if inc_sum else []
-        token = share.create_share(profile["patient"], chosen, summaries, durations[dur], pin.strip() or None, ident)
-        st.session_state.last_share = {"token": token, "pin": pin.strip(), "base": base}
-
-    last = st.session_state.get("last_share")
-    if last:
-        status, rec = share.get_share(last["token"])
-        url = f"{last['base'].rstrip('/')}/?share={last['token']}"
-        q1, q2 = st.columns([1, 2])
-        q1.image(share.qr_png(url), width=230)
-        with q2:
-            st.markdown(f"**Status:** {status} · expires {ui.esc(rec['expires_at'][11:16]) if rec else '–'} UTC" if rec else "**Status:** missing")
-            st.code(url, language=None)
-            if last["pin"]:
-                st.markdown(f"**PIN:** `{last['pin']}`")
-            st.link_button("Open doctor view", url)
+    left, right = st.columns([1.55, 1], gap="large")
+    with left:
+        st.markdown("#### 1 · Choose what to share")
+        df = pd.DataFrame([{"Share": e["type"] in default_types, "Type": ui.TYPE_LABEL["en"][e["type"]],
+                            "Date": ui.fmt_date(e.get("date"), "en"), "Item": title_of(e)} for e in ents])
+        sel = st.data_editor(df, key="share_sel", hide_index=True, disabled=["Type", "Date", "Item"])
+        chosen = [e for e, s in zip(ents, sel["Share"].tolist()) if s]
+        st.caption(f"{len(chosen)} of {len(ents)} items selected – nothing else is reachable through the link.")
+        st.markdown("#### 2 · Access rules")
+        o1, o2 = st.columns(2)
+        durations = {"2 minutes (demo)": 2, "15 minutes": 15, "1 hour": 60, "24 hours": 1440, "7 days": 10080}
+        dur = o1.selectbox("Link expires after", list(durations), index=2)
+        pin = o2.text_input("Access PIN (optional)", value=st.session_state.share_pin, max_chars=8,
+                            help="The doctor must enter this PIN. Tell it to them in person.")
+        ident = st.checkbox("Include name & date of birth", value=True)
+        inc_sum = st.checkbox("Also include AI document summaries", value=False,
+                              help="Summaries cover whole documents and may mention items you did not tick above.")
+        with st.expander("Link settings"):
+            base = st.text_input("Public app URL", value=secret("MEDIBRIDGE_BASE_URL", "http://localhost:8501"),
+                                 help="Must be reachable from the doctor's phone (your deployed URL, or a tunnel / LAN address when running locally).")
+        if st.button("Generate secure link & QR", type="primary", disabled=not chosen):
+            summaries = [{"title": d["filename"], "text": d["summary"]} for d in profile["documents"]] if inc_sum else []
+            token = share.create_share(profile["patient"], chosen, summaries, durations[dur], pin.strip() or None, ident)
+            st.session_state.last_share = {"token": token, "pin": pin.strip(), "base": base}
+    with right:
+        st.markdown("#### What the doctor will see")
+        st.markdown(f'<div class="mb-card" style="height:auto;margin-bottom:.9rem"><h4>Selected items</h4>{ui.counts_list(chosen, "en")}</div>', unsafe_allow_html=True)
+        last = st.session_state.get("last_share")
+        if last:
+            status, rec = share.get_share(last["token"])
+            url = f"{last['base'].rstrip('/')}/?share={last['token']}"
+            with st.container(border=True):
+                st.image(share.qr_png(url), width=220)
+                st.markdown(f"**Status:** {status}" + (f" · expires {ui.esc(rec['expires_at'][11:16])} UTC" if rec else ""))
+                st.code(url, language=None)
+                if last["pin"]:
+                    st.markdown(f"**PIN:** `{last['pin']}`")
+                st.link_button("Open doctor view", url, use_container_width=True)
+        else:
+            st.caption("Generate a link to see the QR code here.")
 
     st.markdown("#### 3 · Active & past links")
     shares = share.list_shares()
@@ -528,7 +593,7 @@ elif page == "Share Health Passport":
         st.caption("No links created yet.")
     for tok, rec in shares[:8]:
         stt = share.share_status(rec)
-        r1, r2, r3, r4, r5 = st.columns([1.2, 2, 1, 1, 1])
+        r1, r2, r3, r4, r5 = st.columns([1.2, 2.4, 1, 1, 1])
         colr = {"active": "b-ok", "expired": "b-mid", "revoked": "b-low"}[stt]
         r1.markdown(f'<span class="badge {colr}">{stt}</span>', unsafe_allow_html=True)
         r2.markdown(f"Created {rec['created_at'][11:16]} UTC · expires {rec['expires_at'][11:16]}")
