@@ -1,0 +1,752 @@
+{
+  "discharge_summary_bengaluru_2023.pdf": {
+    "extraction": {
+      "document": {
+        "doc_type": "discharge_summary",
+        "language": "English",
+        "facility": "Sunrise Multispeciality Hospital, Bengaluru",
+        "doc_date": "2023-03-18"
+      },
+      "patient": {
+        "name": "Aarav Sharma",
+        "date_of_birth": "1998-04-12",
+        "sex": "Male"
+      },
+      "entries": [
+        {
+          "type": "consultation",
+          "date": "2023-03-14",
+          "end_date": "2023-03-18",
+          "title": "Hospital admission - Sunrise Multispeciality Hospital",
+          "details": "Admitted 14/03/2023, discharged 18/03/2023. Consultant: Dr. Meera Iyer (General Medicine)",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": "Dr. Meera Iyer (General Medicine)",
+          "source_quote": "Date of Admission: 14/03/2023",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "diagnosis",
+          "date": "2023-03-14",
+          "end_date": null,
+          "title": "Dengue fever (NS1 antigen positive) with thrombocytopenia",
+          "details": "Presenting complaints: fever for 4 days, body ache, headache",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Diagnosis: Dengue fever (NS1 antigen positive) with thrombocytopenia",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "allergy",
+          "date": null,
+          "end_date": null,
+          "title": "Penicillin - skin rash (patient reported)",
+          "details": null,
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Known allergy: Penicillin - skin rash (patient reported)",
+          "page": 1,
+          "confidence": "medium",
+          "flags": [
+            "patient-reported; no allergy test documented"
+          ]
+        },
+        {
+          "type": "lab",
+          "date": "2023-03-14",
+          "end_date": null,
+          "title": "Platelet Count (admission)",
+          "details": null,
+          "value": "82,000",
+          "unit": "/cumm",
+          "reference_range": "150,000 - 450,000",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Platelet Count (adm.) 82,000 /cumm",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2023-03-18",
+          "end_date": null,
+          "title": "Platelet Count (discharge)",
+          "details": null,
+          "value": "141,000",
+          "unit": "/cumm",
+          "reference_range": "150,000 - 450,000",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Platelet Count (disch.) 141,000 /cumm",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2023-03-14",
+          "end_date": null,
+          "title": "Haemoglobin",
+          "details": null,
+          "value": "14.2",
+          "unit": "g/dL",
+          "reference_range": "13.0 - 17.0",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Haemoglobin 14.2 g/dL",
+          "page": 1,
+          "confidence": "medium",
+          "flags": [
+            "test date not stated; admission date used"
+          ]
+        },
+        {
+          "type": "lab",
+          "date": "2023-03-14",
+          "end_date": null,
+          "title": "WBC Count",
+          "details": null,
+          "value": "3,800",
+          "unit": "/cumm",
+          "reference_range": "4,000 - 11,000",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "WBC Count 3,800 /cumm",
+          "page": 1,
+          "confidence": "medium",
+          "flags": [
+            "test date not stated; admission date used"
+          ]
+        },
+        {
+          "type": "lab",
+          "date": "2023-03-14",
+          "end_date": null,
+          "title": "Dengue NS1 Antigen",
+          "details": "Result: Positive",
+          "value": "Positive",
+          "unit": null,
+          "reference_range": "Negative",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Dengue NS1 Antigen Positive",
+          "page": 1,
+          "confidence": "medium",
+          "flags": [
+            "test date not stated; admission date used"
+          ]
+        },
+        {
+          "type": "medication",
+          "date": "2023-03-18",
+          "end_date": null,
+          "title": "Paracetamol 500 mg (tablet)",
+          "details": "Duration: 5 days",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": "1 tablet",
+          "frequency": "SOS for fever (max 3 per day)",
+          "provider": null,
+          "source_quote": "Tab Paracetamol 500 mg 1 tablet SOS for fever (max 3 per day) 5 days",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "medication",
+          "date": "2023-03-18",
+          "end_date": null,
+          "title": "ORS sachet",
+          "details": "Duration: 3 days",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": "1 sachet in 1 litre water",
+          "frequency": "sip through the day",
+          "provider": null,
+          "source_quote": "ORS sachet 1 sachet in 1 litre water, sip through the day 3 days",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        }
+      ]
+    },
+    "translations": {
+      "summary_en": "Inpatient stay from 14/03/2023 to 18/03/2023 with a documented diagnosis of dengue fever (NS1 antigen positive) with thrombocytopenia. Platelet count was 82,000 /cumm on admission and 141,000 /cumm at discharge. Managed with IV fluids and symptomatic treatment and discharged in stable condition with paracetamol as needed and ORS. A penicillin allergy (skin rash, patient reported) is recorded.",
+      "summary_de": "Stationärer Aufenthalt vom 14.03.2023 bis 18.03.2023 mit dokumentierter Diagnose Dengue-Fieber (NS1-Antigen positiv) mit Thrombozytopenie. Die Thrombozytenzahl betrug 82.000 /cumm bei Aufnahme und 141.000 /cumm bei Entlassung. Behandlung mit Infusionen und symptomatischer Therapie; Entlassung in stabilem Zustand mit Paracetamol bei Bedarf und ORS. Eine Penicillin-Allergie (Hautausschlag, vom Patienten angegeben) ist vermerkt.",
+      "items": [
+        {
+          "title": "Hospital admission - Sunrise Multispeciality Hospital",
+          "title_en": "Hospital admission - Sunrise Multispeciality Hospital",
+          "details_en": "Admitted 14/03/2023, discharged 18/03/2023. Consultant: Dr. Meera Iyer (General Medicine)",
+          "title_de": "Stationäre Aufnahme - Sunrise Multispeciality Hospital",
+          "details_de": "Aufnahme 14.03.2023, Entlassung 18.03.2023. Behandelnde Ärztin: Dr. Meera Iyer (Innere Medizin)"
+        },
+        {
+          "title": "Dengue fever (NS1 antigen positive) with thrombocytopenia",
+          "title_en": "Dengue fever (NS1 antigen positive) with thrombocytopenia",
+          "details_en": "Presenting complaints: fever for 4 days, body ache, headache",
+          "title_de": "Dengue-Fieber (NS1-Antigen positiv) mit Thrombozytopenie",
+          "details_de": "Vorstellungsgrund: Fieber seit 4 Tagen, Gliederschmerzen, Kopfschmerzen"
+        },
+        {
+          "title": "Penicillin - skin rash (patient reported)",
+          "title_en": "Penicillin - skin rash (patient reported)",
+          "details_en": null,
+          "title_de": "Penicillin - Hautausschlag (vom Patienten angegeben)",
+          "details_de": null
+        },
+        {
+          "title": "Platelet Count (admission)",
+          "title_en": "Platelet Count (admission)",
+          "details_en": null,
+          "title_de": "Thrombozytenzahl (Aufnahme)",
+          "details_de": null
+        },
+        {
+          "title": "Platelet Count (discharge)",
+          "title_en": "Platelet Count (discharge)",
+          "details_en": null,
+          "title_de": "Thrombozytenzahl (Entlassung)",
+          "details_de": null
+        },
+        {
+          "title": "Haemoglobin",
+          "title_en": "Haemoglobin",
+          "details_en": null,
+          "title_de": "Hämoglobin",
+          "details_de": null
+        },
+        {
+          "title": "WBC Count",
+          "title_en": "WBC Count",
+          "details_en": null,
+          "title_de": "Leukozytenzahl",
+          "details_de": null
+        },
+        {
+          "title": "Dengue NS1 Antigen",
+          "title_en": "Dengue NS1 Antigen",
+          "details_en": "Result: Positive",
+          "title_de": "Dengue-NS1-Antigen",
+          "details_de": "Ergebnis: positiv"
+        },
+        {
+          "title": "Paracetamol 500 mg (tablet)",
+          "title_en": "Paracetamol 500 mg (tablet)",
+          "details_en": "Duration: 5 days",
+          "title_de": "Paracetamol 500 mg (Tablette)",
+          "details_de": "Dauer: 5 Tage"
+        },
+        {
+          "title": "ORS sachet",
+          "title_en": "ORS sachet",
+          "details_en": "Duration: 3 days",
+          "title_de": "ORS-Beutel (orale Rehydrationslösung)",
+          "details_de": "Dauer: 3 Tage"
+        }
+      ]
+    }
+  },
+  "lab_report_bengaluru_2024.pdf": {
+    "extraction": {
+      "document": {
+        "doc_type": "lab_report",
+        "language": "English",
+        "facility": "MetroCare Diagnostics, Bengaluru",
+        "doc_date": "2024-08-03"
+      },
+      "patient": {
+        "name": "Aarav Sharma",
+        "date_of_birth": "1998-04-12",
+        "sex": "Male"
+      },
+      "entries": [
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "Haemoglobin",
+          "details": null,
+          "value": "15.1",
+          "unit": "g/dL",
+          "reference_range": "13.0 - 17.0",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Haemoglobin 15.1 g/dL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "HbA1c",
+          "details": null,
+          "value": "5.4",
+          "unit": "%",
+          "reference_range": "4.0 - 5.6",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "HbA1c 5.4 %",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "Total Cholesterol",
+          "details": "Flagged HIGH by laboratory",
+          "value": "212",
+          "unit": "mg/dL",
+          "reference_range": "< 200",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Total Cholesterol 212 mg/dL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "LDL Cholesterol",
+          "details": "Flagged HIGH by laboratory",
+          "value": "138",
+          "unit": "mg/dL",
+          "reference_range": "< 100",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "LDL Cholesterol 138 mg/dL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "HDL Cholesterol",
+          "details": null,
+          "value": "46",
+          "unit": "mg/dL",
+          "reference_range": "> 40",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "HDL Cholesterol 46 mg/dL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "Triglycerides",
+          "details": null,
+          "value": "128",
+          "unit": "mg/dL",
+          "reference_range": "< 150",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Triglycerides 128 mg/dL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "25-OH Vitamin D",
+          "details": "Flagged LOW by laboratory. Pathologist remarks: Vitamin D deficiency noted. Clinical correlation advised.",
+          "value": "14.6",
+          "unit": "ng/mL",
+          "reference_range": "30 - 100",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "25-OH Vitamin D 14.6 ng/mL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "lab",
+          "date": "2024-08-02",
+          "end_date": null,
+          "title": "Vitamin B12",
+          "details": null,
+          "value": "318",
+          "unit": "pg/mL",
+          "reference_range": "200 - 900",
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Vitamin B12 318 pg/mL",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        }
+      ]
+    },
+    "translations": {
+      "summary_en": "Routine blood tests collected on 02/08/2024. Total cholesterol and LDL cholesterol are flagged HIGH and 25-OH Vitamin D is flagged LOW by the laboratory; the other values (haemoglobin, HbA1c, HDL cholesterol, triglycerides, vitamin B12) are not flagged. The pathologist notes vitamin D deficiency.",
+      "summary_de": "Routine-Blutuntersuchung, Probenentnahme am 02.08.2024. Gesamtcholesterin und LDL-Cholesterin sind vom Labor als ERHÖHT, 25-OH-Vitamin D als ERNIEDRIGT markiert; die übrigen Werte (Hämoglobin, HbA1c, HDL-Cholesterin, Triglyceride, Vitamin B12) sind nicht markiert. Der Pathologe vermerkt einen Vitamin-D-Mangel.",
+      "items": [
+        {
+          "title": "Haemoglobin",
+          "title_en": "Haemoglobin",
+          "details_en": null,
+          "title_de": "Hämoglobin",
+          "details_de": null
+        },
+        {
+          "title": "HbA1c",
+          "title_en": "HbA1c",
+          "details_en": null,
+          "title_de": "HbA1c",
+          "details_de": null
+        },
+        {
+          "title": "Total Cholesterol",
+          "title_en": "Total Cholesterol",
+          "details_en": "Flagged HIGH by laboratory",
+          "title_de": "Gesamtcholesterin",
+          "details_de": "Vom Labor als ERHÖHT markiert"
+        },
+        {
+          "title": "LDL Cholesterol",
+          "title_en": "LDL Cholesterol",
+          "details_en": "Flagged HIGH by laboratory",
+          "title_de": "LDL-Cholesterin",
+          "details_de": "Vom Labor als ERHÖHT markiert"
+        },
+        {
+          "title": "HDL Cholesterol",
+          "title_en": "HDL Cholesterol",
+          "details_en": null,
+          "title_de": "HDL-Cholesterin",
+          "details_de": null
+        },
+        {
+          "title": "Triglycerides",
+          "title_en": "Triglycerides",
+          "details_en": null,
+          "title_de": "Triglyceride",
+          "details_de": null
+        },
+        {
+          "title": "25-OH Vitamin D",
+          "title_en": "25-OH Vitamin D",
+          "details_en": "Flagged LOW by laboratory. Pathologist remarks: Vitamin D deficiency noted. Clinical correlation advised.",
+          "title_de": "25-OH-Vitamin D",
+          "details_de": "Vom Labor als ERNIEDRIGT markiert. Anmerkung des Pathologen: Vitamin-D-Mangel festgestellt. Klinische Korrelation empfohlen."
+        },
+        {
+          "title": "Vitamin B12",
+          "title_en": "Vitamin B12",
+          "details_en": null,
+          "title_de": "Vitamin B12",
+          "details_de": null
+        }
+      ]
+    }
+  },
+  "prescription_dr_kulkarni_2024.pdf": {
+    "extraction": {
+      "document": {
+        "doc_type": "prescription",
+        "language": "English",
+        "facility": "Kulkarni Family Clinic, Bengaluru",
+        "doc_date": "2024-08-05"
+      },
+      "patient": {
+        "name": "Aarav Sharma",
+        "date_of_birth": "1998-04-12",
+        "sex": "Male"
+      },
+      "entries": [
+        {
+          "type": "consultation",
+          "date": "2024-08-05",
+          "end_date": null,
+          "title": "Consultation - Dr. Ramesh Kulkarni (Family Physician)",
+          "details": "Advice: increase dietary fibre; reduce fried food. Repeat lipid profile in 3 months.",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": "Dr. Ramesh Kulkarni",
+          "source_quote": "Advice: Increase dietary fibre; reduce fried food.",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "diagnosis",
+          "date": "2024-08-05",
+          "end_date": null,
+          "title": "Vitamin D deficiency",
+          "details": null,
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Impression: Vitamin D deficiency",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "medication",
+          "date": "2024-08-05",
+          "end_date": null,
+          "title": "Cholecalciferol 60,000 IU sachet",
+          "details": "Duration: 8 weeks",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": "60,000 IU sachet",
+          "frequency": "Once weekly",
+          "provider": null,
+          "source_quote": "Cholecalciferol 60,000 IU sachet Once weekly 8 weeks",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "medication",
+          "date": "2024-08-05",
+          "end_date": null,
+          "title": "Calcium carbonate 500 mg tablet",
+          "details": "Duration: 8 weeks",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": "500 mg tablet",
+          "frequency": "Once daily after lunch",
+          "provider": null,
+          "source_quote": "Calcium carbonate 500 mg tablet Once daily after lunch 8 weeks",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        }
+      ]
+    },
+    "translations": {
+      "summary_en": "Consultation on 05/08/2024 with the documented impression of vitamin D deficiency. Prescribed: cholecalciferol 60,000 IU sachet once weekly and calcium carbonate 500 mg once daily after lunch, each for 8 weeks. Dietary advice given and a repeat lipid profile is advised in 3 months.",
+      "summary_de": "Konsultation am 05.08.2024 mit dokumentiertem Befund Vitamin-D-Mangel. Verordnet: Cholecalciferol 60.000 IE Beutel einmal wöchentlich und Calciumcarbonat 500 mg einmal täglich nach dem Mittagessen, jeweils für 8 Wochen. Ernährungsberatung erfolgt; Wiederholung des Lipidprofils in 3 Monaten empfohlen.",
+      "items": [
+        {
+          "title": "Consultation - Dr. Ramesh Kulkarni (Family Physician)",
+          "title_en": "Consultation - Dr. Ramesh Kulkarni (Family Physician)",
+          "details_en": "Advice: increase dietary fibre; reduce fried food. Repeat lipid profile in 3 months.",
+          "title_de": "Konsultation - Dr. Ramesh Kulkarni (Hausarzt)",
+          "details_de": "Rat: mehr Ballaststoffe, weniger frittierte Speisen. Lipidprofil in 3 Monaten wiederholen."
+        },
+        {
+          "title": "Vitamin D deficiency",
+          "title_en": "Vitamin D deficiency",
+          "details_en": null,
+          "title_de": "Vitamin-D-Mangel",
+          "details_de": null
+        },
+        {
+          "title": "Cholecalciferol 60,000 IU sachet",
+          "title_en": "Cholecalciferol 60,000 IU sachet",
+          "details_en": "Duration: 8 weeks",
+          "title_de": "Cholecalciferol 60.000 IE Beutel",
+          "details_de": "Dauer: 8 Wochen"
+        },
+        {
+          "title": "Calcium carbonate 500 mg tablet",
+          "title_en": "Calcium carbonate 500 mg tablet",
+          "details_en": "Duration: 8 weeks",
+          "title_de": "Calciumcarbonat 500 mg Tablette",
+          "details_de": "Dauer: 8 Wochen"
+        }
+      ]
+    }
+  },
+  "vaccination_record_2023.pdf": {
+    "extraction": {
+      "document": {
+        "doc_type": "vaccination_record",
+        "language": "English",
+        "facility": "Rao Child & Adult Immunisation Clinic, Bengaluru",
+        "doc_date": "2023-01-10"
+      },
+      "patient": {
+        "name": "Aarav Sharma",
+        "date_of_birth": "1998-04-12",
+        "sex": "Male"
+      },
+      "entries": [
+        {
+          "type": "vaccination",
+          "date": "2016-03-22",
+          "end_date": null,
+          "title": "Hepatitis B vaccine - Dose 3",
+          "details": null,
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Hepatitis B Dose 3 22/03/2016",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "vaccination",
+          "date": "2005-07",
+          "end_date": null,
+          "title": "MMR vaccine - Dose 2",
+          "details": "Remarks: faded - day illegible",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "MMR Dose 2 __/07/2005 (faded - day illegible)",
+          "page": 1,
+          "confidence": "low",
+          "flags": [
+            "day illegible in the document; only month and year recorded"
+          ]
+        },
+        {
+          "type": "vaccination",
+          "date": "2019-02-14",
+          "end_date": null,
+          "title": "Typhoid conjugate vaccine - Dose 1",
+          "details": null,
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Typhoid Conjugate Dose 1 14/02/2019",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "vaccination",
+          "date": "2021-06-12",
+          "end_date": null,
+          "title": "COVID-19 vaccine (Covishield) - Dose 1",
+          "details": "Batch 4121MZ007",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Covishield (COVID-19) Dose 1 12/06/2021",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "type": "vaccination",
+          "date": "2021-09-04",
+          "end_date": null,
+          "title": "COVID-19 vaccine (Covishield) - Dose 2",
+          "details": "Batch 4121MZ019",
+          "value": null,
+          "unit": null,
+          "reference_range": null,
+          "dosage": null,
+          "frequency": null,
+          "provider": null,
+          "source_quote": "Covishield (COVID-19) Dose 2 04/09/2021",
+          "page": 1,
+          "confidence": "high",
+          "flags": []
+        }
+      ]
+    },
+    "translations": {
+      "summary_en": "Immunisation record issued 10/01/2023 listing hepatitis B dose 3 (22/03/2016), typhoid conjugate dose 1 (14/02/2019), two Covishield COVID-19 doses (12/06/2021 and 04/09/2021) and MMR dose 2 in July 2005 (day illegible in the document).",
+      "summary_de": "Impfausweis, ausgestellt am 10.01.2023, mit Hepatitis B Dosis 3 (22.03.2016), Typhus-Konjugatimpfstoff Dosis 1 (14.02.2019), zwei COVID-19-Impfungen mit Covishield (12.06.2021 und 04.09.2021) sowie MMR Dosis 2 im Juli 2005 (Tag im Dokument unleserlich).",
+      "items": [
+        {
+          "title": "Hepatitis B vaccine - Dose 3",
+          "title_en": "Hepatitis B vaccine - Dose 3",
+          "details_en": null,
+          "title_de": "Hepatitis-B-Impfung - Dosis 3",
+          "details_de": null
+        },
+        {
+          "title": "MMR vaccine - Dose 2",
+          "title_en": "MMR vaccine - Dose 2",
+          "details_en": "Remarks: faded - day illegible",
+          "title_de": "MMR-Impfung (Masern-Mumps-Röteln) - Dosis 2",
+          "details_de": "Anmerkung: verblasst - Tag unleserlich"
+        },
+        {
+          "title": "Typhoid conjugate vaccine - Dose 1",
+          "title_en": "Typhoid conjugate vaccine - Dose 1",
+          "details_en": null,
+          "title_de": "Typhus-Konjugatimpfstoff - Dosis 1",
+          "details_de": null
+        },
+        {
+          "title": "COVID-19 vaccine (Covishield) - Dose 1",
+          "title_en": "COVID-19 vaccine (Covishield) - Dose 1",
+          "details_en": "Batch 4121MZ007",
+          "title_de": "COVID-19-Impfung (Covishield) - Dosis 1",
+          "details_de": "Charge 4121MZ007"
+        },
+        {
+          "title": "COVID-19 vaccine (Covishield) - Dose 2",
+          "title_en": "COVID-19 vaccine (Covishield) - Dose 2",
+          "details_en": "Batch 4121MZ019",
+          "title_de": "COVID-19-Impfung (Covishield) - Dosis 2",
+          "details_de": "Charge 4121MZ019"
+        }
+      ]
+    }
+  }
+}
