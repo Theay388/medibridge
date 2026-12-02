@@ -314,10 +314,28 @@ html, body, .stApp, .stApp p, .stApp label, .stApp li, .stApp button, .stApp inp
 [data-testid="stHorizontalBlock"]:has(.mb-topbrand) [data-testid="stPopover"] > div > button { width:42px; height:42px; padding:0 !important; justify-content:center; box-shadow:0 6px 14px -8px rgba(7,46,103,.5); }
 [data-testid="stHorizontalBlock"]:has(.mb-topbrand) .stButton > button[kind="primary"] { height:46px; border-radius:999px !important; font-weight:700; letter-spacing:.01em;
   box-shadow:0 14px 26px -12px rgba(7,46,103,.9), inset 0 1px 0 rgba(255,255,255,.28) !important; }
-[data-testid="stHorizontalBlock"]:has(.mb-topbrand) [data-testid="stButtonGroup"] [role="radiogroup"] { flex-wrap:nowrap; width:max-content; }
 [role="radiogroup"][aria-label="Navigate"] button:last-child { display:none !important; }
 [data-testid="stHorizontalBlock"]:has(.mb-topbrand) [data-testid="stPopover"] > div > button { width:auto !important; min-width:56px; padding:0 .5rem !important; }
 [data-testid="stHorizontalBlock"]:has(.mb-topbrand) .stButton > button[kind="primary"] p { white-space:nowrap; overflow:visible; }
+
+/* ---------- Responsive task bar: never overlap ---------- */
+[data-testid="stHorizontalBlock"]:has(.mb-topbrand) > div { min-width:0 !important; }
+[data-testid="stHorizontalBlock"]:has(.mb-topbrand) [data-testid="stButtonGroup"] { max-width:100%; overflow-x:auto; overflow-y:visible; scrollbar-width:none; }
+[data-testid="stHorizontalBlock"]:has(.mb-topbrand) [data-testid="stButtonGroup"]::-webkit-scrollbar { display:none; }
+[data-testid="stHorizontalBlock"]:has(.mb-topbrand) [data-testid="stButtonGroup"] [role="radiogroup"] { flex-wrap:nowrap !important; width:max-content; }
+.mb-topbrand > div:last-child { min-width:0; overflow:hidden; }
+@media (max-width: 1320px) {
+  [data-testid="stHorizontalBlock"]:has(.mb-topbrand) button[data-variant="segmented_control"] span[data-testid="stIconMaterial"] { display:none !important; }
+  [data-testid="stHorizontalBlock"]:has(.mb-topbrand) button[data-variant="segmented_control"] { padding:.42rem .62rem !important; font-size:.82rem !important; }
+  .mb-status { display:none; }
+}
+@media (max-width: 1280px) {
+  [data-testid="stHorizontalBlock"]:has(.mb-topbrand) { flex-wrap:wrap !important; border-radius:26px !important; row-gap:.4rem; }
+  [data-testid="stHorizontalBlock"]:has(.mb-topbrand) > div:nth-child(1) { flex:1 1 40% !important; width:auto !important; }
+  [data-testid="stHorizontalBlock"]:has(.mb-topbrand) > div:nth-child(3) { flex:1 1 55% !important; width:auto !important; }
+  [data-testid="stHorizontalBlock"]:has(.mb-topbrand) > div:nth-child(2) { order:3; flex:1 1 100% !important; width:100% !important; }
+}
+[data-testid="stHorizontalBlock"]:has(.mb-topbrand) button[data-variant="segmented_control"] { padding:.44rem .7rem !important; gap:5px !important; }
 </style>
 """
 

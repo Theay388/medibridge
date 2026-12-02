@@ -17,6 +17,23 @@ import streamlit as st
 from medibridge import ai, share, store, ui
 from medibridge.pdf import read_pdf
 
+# Self-check: make sure the UI module is the current one (guards against a stale deploy).
+if not hasattr(ui, "passport_mock"):
+    import importlib
+    import sys
+
+    for _m in [m for m in sys.modules if m == "medibridge" or m.startswith("medibridge.")]:
+        sys.modules.pop(_m, None)
+    importlib.invalidate_caches()
+    from medibridge import ai, share, store, ui  # noqa: F811
+if not hasattr(ui, "passport_mock"):
+    import inspect
+
+    st.error("Deployment problem: the loaded ui module is out of date.")
+    st.code(f"file: {inspect.getsourcefile(ui)}\nlines: {len(inspect.getsource(ui).splitlines())}\n"
+            f"functions: {[n for n in dir(ui) if not n.startswith('_')][:30]}")
+    st.stop()
+
 SAMPLE_DIR = Path(__file__).parent / "sample"
 PAGES = ["Overview", "Medical Timeline", "My Documents", "Medication History", "AI Medical Summary", "Share Health Passport"]
 NAV_LABEL = {"Overview": ":material/space_dashboard: Overview", "Medical Timeline": ":material/timeline: Timeline",
@@ -160,7 +177,7 @@ client = ai.get_client(secret("ANTHROPIC_API_KEY"))
 model = secret("MEDIBRIDGE_MODEL", ai.DEFAULT_MODEL)
 
 # ------------------------------------------------------------------ top navigation bar
-nav_brand, nav_mid, nav_right = st.columns([1.5, 5.5, 3.1], vertical_alignment="center")
+nav_brand, nav_mid, nav_right = st.columns([1.55, 5.65, 2.8], vertical_alignment="center")
 nav_brand.markdown(
     '<div class="mb-topbrand"><div class="mb-logo">M</div><div><div class="mb-brand-name">MediBridge</div>'
     f'<div class="mb-status"><i></i>{"Claude live" if client else "Offline demo"}</div></div></div>',
